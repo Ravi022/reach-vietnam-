@@ -1,0 +1,34 @@
+.hero-master{position:relative;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.3fr);background:#0d1f15;color:#f6f6ec;min-height:min(680px,calc(100svh - 92px))}
+
+.hero-master-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(26px,4vw,72px) 56px;min-width:0}
+.hero-master-kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#bcd0b2;margin:0 0 18px;font-weight:600}
+.hero-master-copy h1{font:400 clamp(36px,4.1vw,58px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.045em;margin:0 0 20px;color:#fff}
+.hero-master-copy h1 em{font-weight:400;font-style:italic;color:#cfe0b8}
+.hero-master-description{font-size:clamp(15px,1.1vw,17px);line-height:1.65;color:#dbe3d2;max-width:46ch;margin:0 0 28px}
+.hero-master-actions{margin-bottom:22px}
+.hero-master-cta{display:inline-flex;align-items:center;gap:16px;min-height:54px;padding:0 26px;background:#ffffff;color:#163523;font-size:14px;font-weight:600;transition:transform .25s}
+.hero-master-cta:hover{transform:translateY(-2px)}
+.hero-master-badges{display:flex;flex-wrap:wrap;gap:10px}
+.hero-master-badges a{font-size:11px;letter-spacing:.04em;color:#dde7d2;border:1px solid #ffffff3a;padding:8px 14px;transition:background .2s,border-color .2s}
+.hero-master-badges a:hover{background:#ffffff1c;border-color:#ffffff70}
+
+.hero-master-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#0d1f15}
+.hero-master-tile{position:relative;display:block;overflow:hidden;min-height:0}
+.hero-master-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+.hero-master-tile:hover img{transform:scale(1.06)}
+.hero-master-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0d1f15f0 0%,#0d1f1570 45%,transparent 75%)}
+.hero-master-tile-sector{position:absolute;top:14px;left:16px;z-index:2;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#cfe0b8;font-weight:700}
+.hero-master-tile-title{position:absolute;left:16px;bottom:14px;z-index:2;font:400 clamp(18px,1.6vw,24px)/1.1 Georgia,serif;color:#fff}
+
+.hero-master :focus-visible{outline:2px solid #cfe0b8;outline-offset:3px}
+
+@media(max-width:980px){
+  .hero-master{grid-template-columns:1fr;min-height:0}
+  .hero-master-copy{padding:clamp(34px,6vw,54px) 20px 30px;order:1}
+  .hero-master-grid{order:2;aspect-ratio:1.4}
+}
+@media(max-width:600px){
+  .hero-master-copy h1{font-size:clamp(30px,8vw,40px)}
+  .hero-master-description{font-size:14px}
+  .hero-master-grid{aspect-ratio:1}
+}
