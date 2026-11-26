@@ -1,5 +1,4 @@
 import nodemailer from 'nodemailer';
-import { company } from '@/lib/company';
 
 export const runtime = 'nodejs';
 
@@ -19,10 +18,15 @@ const clean = (v: unknown) => String(v ?? '').replace(/\r/g, '').trim().slice(0,
 const oneLine = (v: string) => v.replace(/[\r\n]+/g, ' ');
 
 export async function POST(req: Request) {
+  const host = process.env.SMTP_HOST;
+  const port = Number(process.env.SMTP_PORT);
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
-  if (!user || !pass) {
-    console.error('Enquiry: SMTP_USER / SMTP_PASS are not set');
+  const to = process.env.ENQUIRY_TO?.trim();
+  const cc = process.env.ENQUIRY_CC?.split(',').map(e => e.trim()).filter(Boolean);
+
+  if (!host || !port || !user || !pass || !to) {
+    console.error('Enquiry: SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, and ENQUIRY_TO must be set in .env');
     return Response.json({ ok: false, error: 'not_configured' }, { status: 503 });
   }
 
@@ -42,16 +46,17 @@ export async function POST(req: Request) {
 
   const text = ['REACH VIETNAM — PRODUCT ENQUIRY', '', ...FIELDS.map(k => `${k}: ${data[k] || '—'}`)].join('\n');
   const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST || 'smtpout.secureserver.net',
-    port: Number(process.env.SMTP_PORT || 465),
-    secure: Number(process.env.SMTP_PORT || 465) === 465,
+    host,
+    port,
+    secure: port === 465,
     auth: { user, pass },
   });
 
   try {
     await transporter.sendMail({
       from: `"Reach Vietnam Website" <${user}>`,
-      to: process.env.ENQUIRY_TO || company.email,
+      to,
+      ...(cc?.length ? { cc } : {}),
       replyTo: `"${oneLine(data.Name).replace(/"/g, '')}" <${data.Email}>`,
       subject: oneLine(`Product enquiry — ${data.Product || 'Reach Vietnam sourcing'} — ${data.Name}`),
       text,
