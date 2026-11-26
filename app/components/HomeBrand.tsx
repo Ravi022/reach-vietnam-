@@ -1,3 +1,4 @@
+import Link from 'next/link';
 export const homeLogo = '/images/brand/reach-vietnam-logo.webp';
 
 import {lines} from '@/lib/portfolio';
@@ -7,9 +8,9 @@ const menu=[['About Us','/about'],['Global Supply','/global-supply'],['Contact',
 const sectors=['Energy','Agri-Food'] as const;
 function Choices(){return <>{sectors.map(s=><div className="rv-nav-sector" key={s}><span>{s}</span>{lines.filter(l=>l.sector===s).map(l=><a key={l.key} href={'/products/'+l.key}>{l.title}</a>)}</div>)}</>}
 function HomeLogo() {
-  return <a className="home-brand-logo" href="/" aria-label="Reach Vietnam Company Limited home">
-    <img src={homeLogo} width="2000" height="667" alt="Reach Vietnam Company Limited"/>
-  </a>;
+  return <Link className="home-brand-logo" href="/" aria-label="Reach Vietnam Company Limited home">
+    <img src={homeLogo} width="1559" height="283" alt="Reach Vietnam World Company Limited"/>
+  </Link>;
 }
 
 export function HomeHeader() {
@@ -17,7 +18,7 @@ export function HomeHeader() {
     <div className="home-frame home-masthead-inner">
       <HomeLogo/>
       <nav className="home-masthead-links" aria-label="Main navigation">
-        <a href="/">Home</a><span className="rv-product-nav"><details><summary>Our Products</summary><div><Choices/></div></details></span>{menu.map(([label,href]) => <a key={href} href={href}>{label}</a>)}
+        <Link href="/">Home</Link><span className="rv-product-nav"><details><summary>Our Products</summary><div><Choices/></div></details></span>{menu.map(([label,href]) => <a key={href} href={href}>{label}</a>)}
       </nav>
       <div className="home-masthead-actions">
         <a className="home-masthead-phone" href={'tel:'+company.phoneDial}>{company.phoneDisplay}</a>
@@ -25,7 +26,7 @@ export function HomeHeader() {
       </div>
       <details className="home-mobile-menu">
         <summary>Menu</summary>
-        <nav aria-label="Mobile navigation"><a href="/">Home</a><a href="/"><b>Our Products</b></a><Choices/>{menu.map(([label,href]) => <a key={href} href={href}>{label}</a>)}<a href="/contact">Send an enquiry</a><a href={'tel:'+company.phoneDial}>{company.phoneDisplay}</a></nav>
+        <nav aria-label="Mobile navigation"><Link href="/">Home</Link><Link href="/"><b>Our Products</b></Link><Choices/>{menu.map(([label,href]) => <a key={href} href={href}>{label}</a>)}<a href="/contact">Send an enquiry</a>{company.phones.map(n=><a key={n.dial} href={'tel:'+n.dial}>{n.display}</a>)}</nav>
       </details>
     </div>
   </header>;
@@ -35,7 +36,7 @@ export function HomeFooter() {
   return <footer className="home-footer">
     <div className="home-frame">
       <div className="home-footer-main">
-        <div><HomeLogo/><p>Vietnamese products for<br/>international buyers.</p><div className="home-footer-contact"><a href={'mailto:'+company.email}>{company.email}</a><a href={'tel:'+company.phoneDial}>{company.phoneDisplay}</a><a href={company.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a><span>{company.officeLabel}</span></div></div>
+        <div><HomeLogo/><p>Vietnamese products for<br/>international buyers.</p><div className="home-footer-contact"><a href={'mailto:'+company.email}>{company.email}</a>{company.phones.map(n=><a key={n.dial} href={'tel:'+n.dial}>{n.display}</a>)}<a href={company.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a><span>{company.officeLabel}</span></div></div>
         <nav aria-label="Product divisions">
           <h2>Our Products</h2>
           <Choices/>

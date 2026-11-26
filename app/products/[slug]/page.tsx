@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {notFound,permanentRedirect} from 'next/navigation';
 import {lines,members,pathFor,group} from '@/lib/portfolio';
 import {products} from '@/lib/products';
@@ -31,7 +32,7 @@ export default async function Category({params}:Props){
 
   return <main id="top">
     <Navigation/>
-    <nav className="rv-crumb home-frame"><a href="/">Home</a> / <a href="/">Our Products</a> / Charcoal</nav>
+    <nav className="rv-crumb home-frame"><Link href="/">Home</Link> / <Link href="/">Our Products</Link> / Charcoal</nav>
     <ScrollStory/>
 
     <section id="range" className="rv-directory home-frame">

@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {pathFor} from '@/lib/portfolio';
 import type {Metadata} from 'next';
 import {notFound} from 'next/navigation';
@@ -27,7 +28,7 @@ export default async function DivisionPage({params}: PageProps) {
   const range = d.slugs.map(slug => products.find(product => product.slug === slug)).filter((p): p is Product => Boolean(p));
 
   return <main id="top" className={'division division--' + d.theme}>
-    <Navigation light/><nav className="rv-crumb home-frame"><a href="/">Home</a> / <a href="/">Our Products</a> / {d.title}</nav>
+    <Navigation light/><nav className="rv-crumb home-frame"><Link href="/">Home</Link> / <Link href="/">Our Products</Link> / {d.title}</nav>
     <section className="division-hero" aria-labelledby="division-title">
       <div className="division-hero-inner wrap">
         <div className="division-intro">
